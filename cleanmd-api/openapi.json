@@ -1,0 +1,107 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "CleanMD — Website to LLM Markdown & AI-Readiness API",
+    "version": "1.0.0",
+    "description": "Convert any public webpage into clean, token-efficient Markdown with OpenGraph metadata, JSON-LD structured data, extracted links, and llms.txt / AI-bot readiness checks."
+  },
+  "servers": [
+    {
+      "url": "https://cleanmd-api.swaraj-throw.workers.dev"
+    }
+  ],
+  "paths": {
+    "/v1/extract": {
+      "get": {
+        "summary": "Extract clean LLM-ready Markdown & metadata from a URL",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://example.com"
+            }
+          },
+          {
+            "name": "includeLinks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          {
+            "name": "maxChars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 50000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Clean Markdown, token stats, metadata, JSON-LD, and links"
+          }
+        }
+      },
+      "post": {
+        "summary": "Extract clean LLM-ready Markdown via JSON body",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string"
+                  },
+                  "includeLinks": {
+                    "type": "boolean"
+                  },
+                  "maxChars": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Clean Markdown, token stats, metadata, JSON-LD, and links"
+          }
+        }
+      }
+    },
+    "/v1/ai-readiness": {
+      "get": {
+        "summary": "Check llms.txt, robots.txt AI-crawler blocks & sitemap.xml",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://stripe.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "AI crawler readiness report for the site origin"
+          }
+        }
+      }
+    }
+  }
+}
