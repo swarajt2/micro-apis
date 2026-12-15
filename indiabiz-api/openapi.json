@@ -1,0 +1,193 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "IndiaBiz — GSTIN Checksum, PAN, GST Split, IFSC & UPI Utility API",
+    "version": "1.0.0",
+    "description": "Fast edge utility API for Indian B2B apps, ERP & invoicing: official Mod-36 GSTIN verification, PAN entity decoding, CGST/SGST/IGST tax calculations, RBI IFSC bank lookup, and NPCI UPI payment links."
+  },
+  "servers": [
+    {
+      "url": "https://indiabiz-api.swaraj-throw.workers.dev"
+    }
+  ],
+  "paths": {
+    "/v1/gstin": {
+      "get": {
+        "summary": "Validate 15-character GSTIN (format + official Mod-36 checksum + state & PAN decode)",
+        "parameters": [
+          {
+            "name": "gstin",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "27AAPFU0939F1ZV"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "GSTIN validation and decoded entity/state info"
+          }
+        }
+      }
+    },
+    "/v1/pan": {
+      "get": {
+        "summary": "Validate PAN format and decode entity type",
+        "parameters": [
+          {
+            "name": "pan",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "AAPFU0939F"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PAN validation and entity type"
+          }
+        }
+      }
+    },
+    "/v1/ifsc": {
+      "get": {
+        "summary": "Lookup RBI IFSC bank branch details (NEFT/RTGS/IMPS/UPI)",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "HDFC0000240"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Bank branch details"
+          }
+        }
+      }
+    },
+    "/v1/gst-calc": {
+      "get": {
+        "summary": "Compute exact CGST/SGST (intra-state) or IGST (inter-state) invoice split",
+        "parameters": [
+          {
+            "name": "amount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": 1000
+            }
+          },
+          {
+            "name": "rate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "example": 18
+            }
+          },
+          {
+            "name": "from_state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "27"
+            }
+          },
+          {
+            "name": "to_state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "27"
+            }
+          },
+          {
+            "name": "inclusive",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Exact tax breakdown rounded to paise"
+          }
+        }
+      }
+    },
+    "/v1/upi-uri": {
+      "get": {
+        "summary": "Validate VPA and generate NPCI-compliant upi://pay payment URI",
+        "parameters": [
+          {
+            "name": "pa",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "merchant@okhdfcbank"
+            }
+          },
+          {
+            "name": "pn",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Acme Store"
+            }
+          },
+          {
+            "name": "am",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "number",
+              "example": 499
+            }
+          },
+          {
+            "name": "tn",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "Invoice #1042"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Validated UPI URI payload"
+          }
+        }
+      }
+    },
+    "/v1/states": {
+      "get": {
+        "summary": "List all official Indian GST state & UT codes",
+        "responses": {
+          "200": {
+            "description": "State code dictionary"
+          }
+        }
+      }
+    }
+  }
+}
