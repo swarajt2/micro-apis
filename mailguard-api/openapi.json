@@ -1,0 +1,92 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MailGuard — Email & Domain Deliverability Hygiene API",
+    "version": "1.0.0",
+    "description": "Fast edge API for email verification, disposable domain detection, typo suggestions, role-account flagging, and live MX/SPF/DMARC deliverability scoring."
+  },
+  "servers": [
+    {
+      "url": "https://mailguard-api.swaraj-throw.workers.dev"
+    }
+  ],
+  "paths": {
+    "/v1/verify": {
+      "get": {
+        "summary": "Verify single email address",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "founder@stripe.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Verification result with deliverability score and risk flags"
+          }
+        }
+      }
+    },
+    "/v1/verify-batch": {
+      "post": {
+        "summary": "Verify up to 50 email addresses in one request",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "emails"
+                ],
+                "properties": {
+                  "emails": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "example": [
+                      "ceo@stripe.com",
+                      "test@mailinator.com"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch verification summary and per-email results"
+          }
+        }
+      }
+    },
+    "/v1/domain-health": {
+      "get": {
+        "summary": "Audit domain MX, SPF, DMARC & mail provider",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "github.com"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Domain email health audit and score (0-100)"
+          }
+        }
+      }
+    }
+  }
+}
