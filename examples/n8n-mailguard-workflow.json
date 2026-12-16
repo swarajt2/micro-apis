@@ -1,0 +1,39 @@
+{
+  "name": "MailGuard Batch Lead Verification (n8n Ready)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://mailguard-email-domain-hygiene.p.rapidapi.com/v1/verify-batch",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-RapidAPI-Key", "value": "REPLACE_WITH_YOUR_RAPIDAPI_KEY" },
+            { "name": "X-RapidAPI-Host", "value": "mailguard-email-domain-hygiene.p.rapidapi.com" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"emails\":[\"founder@stripe.com\",\"fake@mailinator.com\",\"john@gmial.com\"]}"
+      },
+      "id": "http-mailguard",
+      "name": "MailGuard Verify Batch",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "MailGuard Verify Batch", "type": "main", "index": 0 }]]
+    }
+  }
+}
