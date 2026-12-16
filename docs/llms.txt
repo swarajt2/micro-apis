@@ -1,0 +1,37 @@
+# SwarajT2 Micro-APIs
+
+> Three live edge APIs (Cloudflare Workers) sold on RapidAPI: website-to-LLM Markdown, email & domain hygiene, and Indian GST/PAN/IFSC/UPI utilities. All requests use headers `X-RapidAPI-Key` and `X-RapidAPI-Host`.
+
+Docs: https://swarajt2.github.io/micro-apis/
+Source, OpenAPI specs & n8n templates: https://github.com/swarajt2/micro-apis
+Studio hub: https://swarajt2.github.io/
+
+## CleanMD — Website-to-LLM Markdown & llms.txt Audit
+RapidAPI: https://rapidapi.com/Swaraj--Gx_iIxN-/api/cleanmd-website-to-llm-markdown
+Host: cleanmd-website-to-llm-markdown.p.rapidapi.com
+- GET /v1/extract?url=&includeLinks=&maxChars= — clean Markdown, metadata, stats (char_count, word_count, estimated_tokens, reading_time_min)
+- POST /v1/extract — same, JSON body {url, includeLinks, maxChars}
+- GET /v1/ai-readiness?url= — checks llms.txt, robots.txt AI-crawler blocks, sitemap.xml
+
+## MailGuard — Email & Domain Hygiene
+RapidAPI: https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene
+Host: mailguard-email-domain-hygiene.p.rapidapi.com
+- GET /v1/verify?email= — syntax, typo (did_you_mean), disposable, role account, MX, SPF, DMARC, score
+- POST /v1/verify-batch — JSON {emails: [...]} up to 50 per request
+- GET /v1/domain-health?domain= — MX, SPF, DMARC, mail provider, deliverability score
+
+## IndiaBiz — GSTIN, PAN, IFSC, GST Calc & UPI Utility
+RapidAPI: https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility
+Host: indiabiz-gstin-pan-ifsc-upi-utility.p.rapidapi.com
+- GET /v1/gstin?gstin= — format + official Mod-36 checksum, state and PAN decode
+- GET /v1/pan?pan= — PAN format and entity type
+- GET /v1/ifsc?code= — live RBI IFSC branch details (NEFT/RTGS/IMPS/UPI)
+- GET /v1/gst-calc?amount=&rate=&from_state=&to_state=&inclusive= — CGST/SGST (intra-state) or IGST (inter-state)
+- GET /v1/upi-uri?pa=&pn=&am=&tn= — validate VPA and build NPCI upi://pay URI
+- GET /v1/states — GST state and UT codes
+
+## Pricing (per API, via RapidAPI)
+- BASIC: Free, 100 requests/month (hard limit)
+- PRO: $9.99/mo, 10,000 requests/month
+- ULTRA: $29.99/mo, 100,000 requests/month
+- MEGA: $79.99/mo, 500,000 requests/month
