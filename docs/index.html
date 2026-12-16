@@ -63,61 +63,83 @@
 </script>
 <style>
 :root{--bg:#07090f;--panel:#0d1119;--panel2:#111826;--line:#1c2535;--text:#e6ebf5;--mute:#8b97ad;--cyan:#22d3ee;--indigo:#818cf8;--emerald:#34d399}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 400px at 15% -5%,rgba(34,211,238,.12),transparent),radial-gradient(700px 400px at 90% 0,rgba(129,140,248,.14),transparent)}
 a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-nav{position:sticky;top:0;background:rgba(7,9,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
-nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
-nav b{margin-right:auto;letter-spacing:.3px}nav a{color:var(--mute);font-size:14px}
-.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--panel2);cursor:pointer}
+nav{position:sticky;top:0;background:rgba(7,9,15,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+nav b{letter-spacing:.3px;font-size:15.5px;white-space:nowrap}
+.nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav-links a{color:var(--mute);font-size:14px;white-space:nowrap}
+.nav-links a:hover{color:var(--text);text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 20px;border-radius:10px;font-weight:600;font-size:14.5px;line-height:1.2;border:1px solid var(--line);color:var(--text);background:var(--panel2);cursor:pointer;text-align:center}
+.btn.sm{padding:7px 13px;font-size:13px}
 .btn.primary{background:linear-gradient(135deg,var(--cyan),var(--indigo));color:#04060b;border:0}
 .btn:hover{text-decoration:none;filter:brightness(1.1)}
-header.hero{padding:84px 0 56px;text-align:center}
-.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 18px;letter-spacing:-1.2px}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+header.hero{padding:72px 0 48px;text-align:center}
+.hero h1{font-size:clamp(28px,6vw,56px);line-height:1.1;margin:0 0 16px;letter-spacing:-1px}
 .hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--indigo),var(--emerald));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--mute);max-width:680px;margin:0 auto 28px;font-size:18px}
+.hero p{color:var(--mute);max-width:680px;margin:0 auto 26px;font-size:clamp(15px,2.2vw,18px)}
 .badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid;letter-spacing:.4px}
 .b-cyan{color:var(--cyan);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.08)}
 .b-indigo{color:var(--indigo);border-color:rgba(129,140,248,.4);background:rgba(129,140,248,.08)}
 .b-emerald{color:var(--emerald);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
-.live{margin-bottom:22px}
-section{padding:44px 0;border-top:1px solid var(--line)}
-h2{font-size:30px;margin:0 0 8px;letter-spacing:-.5px}
-.sub{color:var(--mute);margin:0 0 24px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#c7d2fe}
-.m{font-weight:700;font-size:12px;color:var(--emerald)}.m.post{color:var(--indigo)}
-.tabs{display:flex;gap:4px;margin-top:20px;border-bottom:1px solid var(--line);overflow-x:auto}
-.tab{background:none;border:0;color:var(--mute);padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.live{margin-bottom:20px}
+section{padding:40px 0;border-top:1px solid var(--line);scroll-margin-top:70px}
+h2{font-size:clamp(24px,4vw,30px);margin:0 0 8px;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 22px;font-size:15.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:100%}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;white-space:nowrap}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;color:#c7d2fe;word-break:break-word}
+.m{font-weight:700;font-size:12px;color:var(--emerald);white-space:nowrap}.m.post{color:var(--indigo)}
+.tabs{display:flex;gap:4px;margin-top:18px;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:none;border:0;color:var(--mute);padding:9px 13px;cursor:pointer;font-size:13.5px;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap;flex-shrink:0}
 .tab.active{color:var(--text);border-color:var(--cyan)}
-.codebox{position:relative;background:#04060b;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
-.codebox pre{margin:0;padding:18px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d5def0}
-.copy{position:absolute;top:10px;right:10px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer}
+.codebox{position:relative;background:#04060b;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;max-width:100%;overflow:hidden}
+.codebox pre{margin:0;padding:42px 16px 16px;overflow-x:auto;-webkit-overflow-scrolling:touch;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d5def0;max-width:100%}
+.copy{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer;z-index:2}
 .copy.ok{color:var(--emerald);border-color:var(--emerald)}
-.apihead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px}
+.apihead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
 .price .tier{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--mute)}
-.price .amt{font-size:34px;font-weight:800;margin:6px 0}.price .amt small{font-size:14px;color:var(--mute);font-weight:500}
+.price .amt{font-size:32px;font-weight:800;margin:6px 0}.price .amt small{font-size:14px;color:var(--mute);font-weight:500}
 .price.pop{border-color:rgba(34,211,238,.5);box-shadow:0 0 0 1px rgba(34,211,238,.2)}
 .price ul{list-style:none;padding:0;margin:12px 0 0;color:var(--mute);font-size:14px}
-.cta{text-align:center;padding:56px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(129,140,248,.12));border:1px solid var(--line)}
-footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
+.cta{text-align:center;padding:44px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(129,140,248,.12));border:1px solid var(--line)}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;text-align:center}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px}
+@media(max-width:700px){
+  .wrap{padding:0 16px}
+  .nav-links{order:3;width:100%;gap:12px;padding-top:4px;border-top:1px solid rgba(28,37,53,.6);overflow-x:auto;flex-wrap:nowrap}
+  header.hero{padding:44px 0 34px}
+  section{padding:32px 0}
+  .card{padding:12px}
+  .cta{padding:32px 16px}
+}
+@media(max-width:520px){
+  .btn-row .btn, section > p > .btn{width:100%}
+  .grid3{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>⚡ ST2 Micro-APIs</b><a href="#cleanmd">CleanMD</a><a href="#mailguard">MailGuard</a><a href="#indiabiz">IndiaBiz</a><a href="#pricing">Pricing</a><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-" rel="noopener">Get API Key</a></div></nav>
+<nav><div class="wrap"><b>⚡ ST2 Micro-APIs</b><div class="nav-links"><a href="#cleanmd">CleanMD</a><a href="#mailguard">MailGuard</a><a href="#indiabiz">IndiaBiz</a><a href="#pricing">Pricing</a></div><a class="btn primary sm" href="https://rapidapi.com/Swaraj--Gx_iIxN-" rel="noopener">Get API Key</a></div></nav>
 
 <header class="hero"><div class="wrap">
 <div class="live"><span class="badge b-emerald">● 3 APIs LIVE on RapidAPI</span></div>
 <h1>Edge APIs for <span>LLM pipelines, signups &amp; Indian commerce</span></h1>
 <p>Clean Markdown from any URL, bulletproof email hygiene, and GSTIN / PAN / IFSC / UPI utilities. Cloudflare Workers fast, zero setup, free tier included.</p>
+<div class="btn-row">
 <a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-" rel="noopener">Get Free API Key on RapidAPI</a>
 <a class="btn" href="https://github.com/swarajt2/micro-apis" rel="noopener">OpenAPI Specs &amp; n8n Templates</a>
+</div>
 </div></header>
 
 <main class="wrap">
@@ -125,12 +147,12 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 <section id="cleanmd">
 <div class="apihead"><h2>CleanMD</h2><span class="badge b-cyan">LLM / RAG</span></div>
 <p class="sub">Website-to-LLM Markdown &amp; llms.txt Audit. Strips nav, ads and scripts; keeps headings, code blocks and tables; returns token estimates.</p>
-<div class="card"><table>
+<div class="card"><div class="table-wrap"><table>
 <tr><th>Method</th><th>Endpoint</th><th>Parameters</th><th>Returns</th></tr>
 <tr><td class="m">GET</td><td><code>/v1/extract</code></td><td><code>url</code> (req), <code>includeLinks</code>, <code>maxChars</code></td><td><code>metadata</code>, <code>markdown</code>, <code>truncated</code>, <code>stats{char_count, word_count, estimated_tokens, reading_time_min}</code>, <code>links</code></td></tr>
 <tr><td class="m post">POST</td><td><code>/v1/extract</code></td><td>JSON: <code>url</code>, <code>includeLinks</code>, <code>maxChars</code></td><td>Same as GET</td></tr>
 <tr><td class="m">GET</td><td><code>/v1/ai-readiness</code></td><td><code>url</code> (req)</td><td><code>llms_txt</code>, <code>robots_txt.blocked_ai_bots</code>, <code>sitemap_xml</code></td></tr>
-</table></div>
+</table></div></div>
 <div data-api="cleanmd"></div>
 <p><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/cleanmd-website-to-llm-markdown" rel="noopener">Get Free API Key on RapidAPI →</a></p>
 </section>
@@ -138,12 +160,12 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 <section id="mailguard">
 <div class="apihead"><h2>MailGuard</h2><span class="badge b-indigo">EMAIL HYGIENE</span></div>
 <p class="sub">Email &amp; Domain Hygiene: single verify, batch of 50, and live MX / SPF / DMARC audits over DNS-over-HTTPS.</p>
-<div class="card"><table>
+<div class="card"><div class="table-wrap"><table>
 <tr><th>Method</th><th>Endpoint</th><th>Parameters</th><th>Returns</th></tr>
 <tr><td class="m">GET</td><td><code>/v1/verify</code></td><td><code>email</code> (req)</td><td><code>valid_syntax</code>, <code>did_you_mean</code>, <code>is_disposable</code>, <code>is_role_account</code>, <code>has_mx</code>, <code>mail_provider</code>, <code>spf_present</code>, <code>dmarc_policy</code>, <code>score</code>, <code>deliverable_likelihood</code>, <code>risk_flags</code></td></tr>
 <tr><td class="m post">POST</td><td><code>/v1/verify-batch</code></td><td>JSON: <code>emails[]</code> (max 50)</td><td>Array of verify results</td></tr>
 <tr><td class="m">GET</td><td><code>/v1/domain-health</code></td><td><code>domain</code> (req)</td><td><code>has_mx</code>, <code>mx_records</code>, <code>spf</code>, <code>dmarc</code>, <code>mail_provider</code>, <code>deliverability_score</code>, <code>issues</code></td></tr>
-</table></div>
+</table></div></div>
 <div data-api="mailguard"></div>
 <p><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene" rel="noopener">Get Free API Key on RapidAPI →</a></p>
 </section>
@@ -151,7 +173,7 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 <section id="indiabiz">
 <div class="apihead"><h2>IndiaBiz</h2><span class="badge b-emerald">GST · PAN · IFSC · UPI</span></div>
 <p class="sub">GSTIN Mod-36 checksum, PAN decode, CGST/SGST/IGST split, live RBI IFSC lookup and NPCI-compliant UPI URIs.</p>
-<div class="card"><table>
+<div class="card"><div class="table-wrap"><table>
 <tr><th>Method</th><th>Endpoint</th><th>Parameters</th><th>Returns</th></tr>
 <tr><td class="m">GET</td><td><code>/v1/gstin</code></td><td><code>gstin</code> (req)</td><td><code>valid</code>, <code>checksum_valid</code>, <code>state_name</code>, <code>pan</code>, <code>entity_type</code></td></tr>
 <tr><td class="m">GET</td><td><code>/v1/pan</code></td><td><code>pan</code> (req)</td><td><code>valid</code>, <code>entity_type</code></td></tr>
@@ -159,7 +181,7 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 <tr><td class="m">GET</td><td><code>/v1/gst-calc</code></td><td><code>amount</code>, <code>rate</code> (req); <code>from_state</code>, <code>to_state</code>, <code>inclusive</code></td><td><code>supply_type</code>, <code>cgst_amount</code>, <code>sgst_amount</code>, <code>igst_amount</code>, <code>total_tax</code></td></tr>
 <tr><td class="m">GET</td><td><code>/v1/upi-uri</code></td><td><code>pa</code>, <code>pn</code> (req); <code>am</code>, <code>tn</code></td><td><code>vpa</code>, <code>upi_uri</code></td></tr>
 <tr><td class="m">GET</td><td><code>/v1/states</code></td><td>none</td><td>GST state &amp; UT codes</td></tr>
-</table></div>
+</table></div></div>
 <div data-api="indiabiz"></div>
 <p><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility" rel="noopener">Get Free API Key on RapidAPI →</a></p>
 </section>
@@ -167,7 +189,7 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 <section id="pricing">
 <h2>Pricing</h2>
 <p class="sub">Same tiers on every API, billed through RapidAPI. Start free, upgrade when you ship.</p>
-<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<div class="grid3">
 <div class="card price"><div class="tier">BASIC</div><div class="amt">Free</div><ul><li>100 requests / month (hard limit)</li><li>All endpoints</li></ul></div>
 <div class="card price pop"><div class="tier">PRO</div><div class="amt">$9.99<small>/mo</small></div><ul><li>10,000 requests / month</li><li>All endpoints</li></ul></div>
 <div class="card price"><div class="tier">ULTRA</div><div class="amt">$29.99<small>/mo</small></div><ul><li>100,000 requests / month</li><li>All endpoints</li></ul></div>
@@ -179,9 +201,11 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-si
 <div class="cta">
 <h2>Ship with a free key in 60 seconds</h2>
 <p class="sub">Subscribe to BASIC on RapidAPI and paste a snippet above.</p>
+<div class="btn-row">
 <a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-" rel="noopener">Get Free API Key on RapidAPI</a>
 <a class="btn" href="https://github.com/swarajt2/micro-apis" rel="noopener">GitHub: OpenAPI + n8n</a>
 <a class="btn" href="https://swarajt2.github.io/" rel="noopener">Studio Hub</a>
+</div>
 </div>
 </section>
 </main>
