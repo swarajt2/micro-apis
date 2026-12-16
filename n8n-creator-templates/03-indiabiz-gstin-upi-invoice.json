@@ -1,0 +1,369 @@
+{
+  "name": "ST2 - Indian B2B GST Invoice with UPI Link",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## GSTIN -> GST Split -> UPI Invoice (by ST2)\nValidates a buyer's GSTIN, computes CGST+SGST vs IGST and returns an invoice JSON with an NPCI UPI payment link.\n\n### Setup\n1. Subscribe to **IndiaBiz - GSTIN, PAN, IFSC & UPI Utility** on RapidAPI (free tier available).\n2. Paste your key into the `X-RapidAPI-Key` header of all 3 HTTP nodes.\n3. In **Build Invoice** set your UPI ID (`merchant@bank`) and business name.\n4. POST to the Webhook: `{\"gstin\":\"27AAPFU0939F1ZV\",\"amount\":10000,\"seller_state\":\"29\",\"rate\":18}` (optional `buyer_state`, `order_id`).\n\n### Flow\nWebhook -> GSTIN check -> IF `checksum_valid` -> GST calc (intra-state CGST/SGST or inter-state IGST; buyer state is taken from the GSTIN) -> UPI URI -> Respond with invoice JSON. Invalid GSTIN returns HTTP 422.",
+        "height": 460,
+        "width": 560
+      },
+      "id": "s1",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "st2-gst-invoice",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "n1",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        500
+      ],
+      "webhookId": "st2-st2-gst-invoice"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://indiabiz-gstin-pan-ifsc-upi-utility.p.rapidapi.com/v1/gstin",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "gstin",
+              "value": "={{ $json.body.gstin }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "REPLACE_WITH_YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "indiabiz-gstin-pan-ifsc-upi-utility.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n2",
+      "name": "IndiaBiz Validate GSTIN",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.checksum_valid }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n3",
+      "name": "Checksum valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://indiabiz-gstin-pan-ifsc-upi-utility.p.rapidapi.com/v1/gst-calc",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "amount",
+              "value": "={{ $('Webhook').item.json.body.amount }}"
+            },
+            {
+              "name": "rate",
+              "value": "={{ $('Webhook').item.json.body.rate }}"
+            },
+            {
+              "name": "from_state",
+              "value": "={{ $('Webhook').item.json.body.seller_state }}"
+            },
+            {
+              "name": "to_state",
+              "value": "={{ $('Webhook').item.json.body.buyer_state || $('IndiaBiz Validate GSTIN').item.json.state_code }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "REPLACE_WITH_YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "indiabiz-gstin-pan-ifsc-upi-utility.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n4",
+      "name": "IndiaBiz GST Calc",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "upi_id",
+              "type": "string",
+              "value": "merchant@okaxis"
+            },
+            {
+              "id": "b2",
+              "name": "business_name",
+              "type": "string",
+              "value": "ST2 Demo Store"
+            },
+            {
+              "id": "b3",
+              "name": "payable",
+              "type": "number",
+              "value": "={{ $json.grand_total }}"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "n5",
+      "name": "Build Invoice",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://indiabiz-gstin-pan-ifsc-upi-utility.p.rapidapi.com/v1/upi-uri",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "pa",
+              "value": "={{ $json.upi_id }}"
+            },
+            {
+              "name": "pn",
+              "value": "={{ $json.business_name }}"
+            },
+            {
+              "name": "am",
+              "value": "={{ $json.payable }}"
+            },
+            {
+              "name": "tn",
+              "value": "={{ 'Order ' + ($('Webhook').item.json.body.order_id || 'NA') }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "REPLACE_WITH_YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "indiabiz-gstin-pan-ifsc-upi-utility.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n6",
+      "name": "IndiaBiz UPI Link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\n  \"status\": \"invoice_ready\",\n  \"order_id\": $('Webhook').item.json.body.order_id || null,\n  \"buyer\": { \"gstin\": $('IndiaBiz Validate GSTIN').item.json.gstin, \"state\": $('IndiaBiz Validate GSTIN').item.json.state_name, \"entity_type\": $('IndiaBiz Validate GSTIN').item.json.entity_type },\n  \"supply_type\": $('IndiaBiz GST Calc').item.json.supply_type,\n  \"taxable_amount\": $('IndiaBiz GST Calc').item.json.taxable_amount,\n  \"cgst\": $('IndiaBiz GST Calc').item.json.cgst_amount,\n  \"sgst\": $('IndiaBiz GST Calc').item.json.sgst_amount,\n  \"igst\": $('IndiaBiz GST Calc').item.json.igst_amount,\n  \"total_tax\": $('IndiaBiz GST Calc').item.json.total_tax,\n  \"grand_total\": $('IndiaBiz GST Calc').item.json.grand_total,\n  \"upi_uri\": $json.upi_uri\n} }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "n7",
+      "name": "Respond: Invoice",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1560,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { \"status\": \"invalid_gstin\", \"gstin\": $json.gstin, \"error\": $json.error || \"GSTIN checksum failed\" } }}",
+        "options": {
+          "responseCode": 422
+        }
+      },
+      "id": "n8",
+      "name": "Respond: Invalid GSTIN",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        640
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "IndiaBiz Validate GSTIN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IndiaBiz Validate GSTIN": {
+      "main": [
+        [
+          {
+            "node": "Checksum valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Checksum valid?": {
+      "main": [
+        [
+          {
+            "node": "IndiaBiz GST Calc",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond: Invalid GSTIN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IndiaBiz GST Calc": {
+      "main": [
+        [
+          {
+            "node": "Build Invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Invoice": {
+      "main": [
+        [
+          {
+            "node": "IndiaBiz UPI Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IndiaBiz UPI Link": {
+      "main": [
+        [
+          {
+            "node": "Respond: Invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "st2-template"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "ST2"
+    }
+  ]
+}
