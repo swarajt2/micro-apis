@@ -1,4 +1,4 @@
-# SwarajT2 Micro-APIs
+# ST2 Micro-APIs
 
 > Three live edge APIs (Cloudflare Workers) sold on RapidAPI: website-to-LLM Markdown, email & domain hygiene, and Indian GST/PAN/IFSC/UPI utilities. All requests use headers `X-RapidAPI-Key` and `X-RapidAPI-Host`.
 
