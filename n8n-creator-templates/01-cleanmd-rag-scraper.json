@@ -1,0 +1,288 @@
+{
+  "name": "ST2 - Website to RAG Chunks with CleanMD",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## CleanMD -> RAG Scraper (by ST2)\nTurns any web page into clean, LLM-ready Markdown chunks for vector DBs (Pinecone, Qdrant, Supabase, etc.).\n\n### Setup (2 minutes)\n1. Subscribe (free tier available) to **CleanMD - Website to LLM Markdown** on RapidAPI.\n2. Open the node **CleanMD Extract Markdown** and paste your key into the `X-RapidAPI-Key` header (replace `REPLACE_WITH_YOUR_RAPIDAPI_KEY`).\n3. Edit URLs in **Set URLs** (or POST `{\"urls\":[...]}` to the Webhook).\n4. Click **Test workflow**.\n\n### How it works\nTrigger -> Set URLs -> Split Out -> CleanMD API -> IF `ok` is true and `estimated_tokens` <= budget -> Code node chunks Markdown by heading (1500 chars, 200 overlap). Connect the output to your embeddings + vector store node.",
+        "height": 440,
+        "width": 560
+      },
+      "id": "s1",
+      "name": "Setup Notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        160,
+        40
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "st2-cleanmd-rag",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "n2",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        680
+      ],
+      "webhookId": "st2-st2-cleanmd-rag"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "urls",
+              "type": "array",
+              "value": "={{ $json.body && $json.body.urls ? $json.body.urls : ['https://example.com','https://n8n.io'] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "n3",
+      "name": "Set URLs",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        480,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "urls",
+        "options": {}
+      },
+      "id": "n4",
+      "name": "Split URLs",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        700,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://cleanmd-website-to-llm-markdown.p.rapidapi.com/v1/extract",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "url",
+              "value": "={{ $json.urls }}"
+            },
+            {
+              "name": "maxChars",
+              "value": "30000"
+            },
+            {
+              "name": "includeLinks",
+              "value": "false"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-RapidAPI-Key",
+              "value": "REPLACE_WITH_YOUR_RAPIDAPI_KEY"
+            },
+            {
+              "name": "X-RapidAPI-Host",
+              "value": "cleanmd-website-to-llm-markdown.p.rapidapi.com"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "n5",
+      "name": "CleanMD Extract Markdown",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        920,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "c1",
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "c2",
+              "leftValue": "={{ $json.stats.estimated_tokens }}",
+              "operator": {
+                "type": "number",
+                "operation": "lte"
+              },
+              "rightValue": 12000
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "n6",
+      "name": "OK and within token budget?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1140,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "// Split clean Markdown into overlapping, heading-aware RAG chunks.\nconst MAX = 1500;      // max characters per chunk (~375 tokens)\nconst OVERLAP = 200;   // characters carried over between chunks\nconst out = [];\nfor (const item of $input.all()) {\n  const d = item.json;\n  const md = String(d.markdown || '');\n  const title = (d.metadata && d.metadata.title) || null;\n  const sections = md.split(/\\n(?=#{1,6}\\s)/);\n  let idx = 0;\n  for (const sec of sections) {\n    const heading = (sec.match(/^#{1,6}\\s+(.+)/) || [])[1] || null;\n    let start = 0;\n    while (start < sec.length) {\n      let end = Math.min(start + MAX, sec.length);\n      if (end < sec.length) {\n        const brk = sec.lastIndexOf('\\n\\n', end);\n        if (brk > start + MAX / 2) end = brk;\n      }\n      const text = sec.slice(start, end).trim();\n      if (text) {\n        out.push({ json: {\n          chunk_id: `${d.url}#${idx}`, source_url: d.url, title, heading,\n          chunk_index: idx, text, char_count: text.length,\n          estimated_tokens: Math.ceil(text.length / 4),\n        }});\n        idx++;\n      }\n      if (end >= sec.length) break;\n      start = Math.max(end - OVERLAP, start + 1);\n    }\n  }\n}\nreturn out;"
+      },
+      "id": "n7",
+      "name": "Chunk Markdown for RAG",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        480
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "n8",
+      "name": "Skipped (error or too large)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1360,
+        680
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Set URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set URLs": {
+      "main": [
+        [
+          {
+            "node": "Split URLs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split URLs": {
+      "main": [
+        [
+          {
+            "node": "CleanMD Extract Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CleanMD Extract Markdown": {
+      "main": [
+        [
+          {
+            "node": "OK and within token budget?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OK and within token budget?": {
+      "main": [
+        [
+          {
+            "node": "Chunk Markdown for RAG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skipped (error or too large)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "st2-template"
+  },
+  "pinData": {},
+  "tags": [
+    {
+      "name": "ST2"
+    }
+  ]
+}
