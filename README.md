@@ -1,4 +1,4 @@
-# SwarajT2 Edge Micro-APIs (Live on RapidAPI)
+# ST2 Edge Micro-APIs (Live on RapidAPI)
 
 Fast, globally distributed edge APIs built for AI agents, n8n/Make/Zapier automations, and B2B SaaS apps. Free 100 req/mo tier + Pro plans from $9.99/mo.
 
@@ -24,6 +24,10 @@ Fast, globally distributed edge APIs built for AI agents, n8n/Make/Zapier automa
   - `GET /v1/ifsc?code=HDFC0000240` — Live RBI IFSC branch lookup (Bank, Branch, Address, MICR, NEFT/RTGS/IMPS/UPI).
   - `GET /v1/upi-uri?pa=merchant@okhdfcbank&pn=Acme&am=499` — Validates VPA and builds NPCI-compliant `upi://pay` links.
   - `GET /v1/states` — Official Indian GST state & UT codes.
+
+## Ready-to-Import n8n Workflow Templates
+- [n8n-cleanmd-workflow.json](examples/n8n-cleanmd-workflow.json) — Extract clean LLM Markdown from any URL inside n8n
+- [n8n-mailguard-workflow.json](examples/n8n-mailguard-workflow.json) — Batch-verify up to 50 email leads in n8n
 
 ---
 
