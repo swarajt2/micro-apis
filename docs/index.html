@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwarajT2 Micro-APIs — CleanMD, MailGuard &amp; IndiaBiz API Docs</title>
+<meta name="description" content="Developer docs and copy-paste code snippets for 3 live RapidAPI micro-APIs: CleanMD (website to LLM Markdown), MailGuard (email &amp; domain hygiene) and IndiaBiz (GSTIN, PAN, IFSC, GST calc, UPI). Free tier included.">
+<meta name="keywords" content="LLM markdown API, llms.txt audit, email validation API, disposable email, MX SPF DMARC, GSTIN validation API, IFSC lookup, UPI URI, RapidAPI">
+<meta name="author" content="SwarajT2 Labs">
+<link rel="canonical" href="https://swarajt2.github.io/micro-apis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SwarajT2 Micro-APIs — Docs &amp; Code Snippets">
+<meta property="og:description" content="3 live edge APIs on RapidAPI: website-to-LLM Markdown, email hygiene, and Indian GST/PAN/IFSC/UPI utilities. Free 100 req/mo.">
+<meta property="og:url" content="https://swarajt2.github.io/micro-apis/">
+<meta property="og:site_name" content="SwarajT2 Labs">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SwarajT2 Micro-APIs — Docs &amp; Code Snippets">
+<meta name="twitter:description" content="CleanMD, MailGuard and IndiaBiz: three edge APIs on RapidAPI with a free tier.">
+<meta name="theme-color" content="#07090f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307090f'/%3E%3Cpath d='M8 16l5 5 11-11' stroke='%2322d3ee' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebAPI",
+      "name": "CleanMD — Website-to-LLM Markdown & llms.txt Audit",
+      "description": "Convert any public URL into clean LLM-ready Markdown with token stats, and audit llms.txt, robots.txt AI-bot blocks and sitemap.xml.",
+      "url": "https://rapidapi.com/Swaraj--Gx_iIxN-/api/cleanmd-website-to-llm-markdown",
+      "documentation": "https://swarajt2.github.io/micro-apis/#cleanmd",
+      "provider": {"@type": "Organization", "name": "SwarajT2 Labs", "url": "https://swarajt2.github.io/"}
+    },
+    {
+      "@type": "WebAPI",
+      "name": "MailGuard — Email & Domain Hygiene",
+      "description": "Single and batch (50) email verification with disposable and typo detection plus live MX, SPF and DMARC checks.",
+      "url": "https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene",
+      "documentation": "https://swarajt2.github.io/micro-apis/#mailguard",
+      "provider": {"@type": "Organization", "name": "SwarajT2 Labs", "url": "https://swarajt2.github.io/"}
+    },
+    {
+      "@type": "WebAPI",
+      "name": "IndiaBiz — GSTIN, PAN, IFSC, GST Calc & UPI Utility",
+      "description": "GSTIN Mod-36 checksum validation, PAN decode, CGST/SGST/IGST split, live RBI IFSC lookup and NPCI UPI URI generation.",
+      "url": "https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility",
+      "documentation": "https://swarajt2.github.io/micro-apis/#indiabiz",
+      "provider": {"@type": "Organization", "name": "SwarajT2 Labs", "url": "https://swarajt2.github.io/"}
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "SwarajT2 Micro-APIs",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "offers": [
+        {"@type": "Offer", "name": "BASIC", "price": "0", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "PRO", "price": "9.99", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "ULTRA", "price": "29.99", "priceCurrency": "USD"},
+        {"@type": "Offer", "name": "MEGA", "price": "79.99", "priceCurrency": "USD"}
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root{--bg:#07090f;--panel:#0d1119;--panel2:#111826;--line:#1c2535;--text:#e6ebf5;--mute:#8b97ad;--cyan:#22d3ee;--indigo:#818cf8;--emerald:#34d399}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(800px 400px at 15% -5%,rgba(34,211,238,.12),transparent),radial-gradient(700px 400px at 90% 0,rgba(129,140,248,.14),transparent)}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;background:rgba(7,9,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+nav b{margin-right:auto;letter-spacing:.3px}nav a{color:var(--mute);font-size:14px}
+.btn{display:inline-block;padding:11px 20px;border-radius:10px;font-weight:600;font-size:15px;border:1px solid var(--line);color:var(--text);background:var(--panel2);cursor:pointer}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--indigo));color:#04060b;border:0}
+.btn:hover{text-decoration:none;filter:brightness(1.1)}
+header.hero{padding:84px 0 56px;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 18px;letter-spacing:-1.2px}
+.hero h1 span{background:linear-gradient(90deg,var(--cyan),var(--indigo),var(--emerald));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);max-width:680px;margin:0 auto 28px;font-size:18px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid;letter-spacing:.4px}
+.b-cyan{color:var(--cyan);border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.08)}
+.b-indigo{color:var(--indigo);border-color:rgba(129,140,248,.4);background:rgba(129,140,248,.08)}
+.b-emerald{color:var(--emerald);border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.08)}
+.live{margin-bottom:22px}
+section{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 8px;letter-spacing:-.5px}
+.sub{color:var(--mute);margin:0 0 24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.6px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;color:#c7d2fe}
+.m{font-weight:700;font-size:12px;color:var(--emerald)}.m.post{color:var(--indigo)}
+.tabs{display:flex;gap:4px;margin-top:20px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{background:none;border:0;color:var(--mute);padding:9px 14px;cursor:pointer;font-size:14px;font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
+.tab.active{color:var(--text);border-color:var(--cyan)}
+.codebox{position:relative;background:#04060b;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
+.codebox pre{margin:0;padding:18px;overflow-x:auto;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#d5def0}
+.copy{position:absolute;top:10px;right:10px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:5px 12px;font-size:12px;cursor:pointer}
+.copy.ok{color:var(--emerald);border-color:var(--emerald)}
+.apihead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:10px}
+.price .tier{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--mute)}
+.price .amt{font-size:34px;font-weight:800;margin:6px 0}.price .amt small{font-size:14px;color:var(--mute);font-weight:500}
+.price.pop{border-color:rgba(34,211,238,.5);box-shadow:0 0 0 1px rgba(34,211,238,.2)}
+.price ul{list-style:none;padding:0;margin:12px 0 0;color:var(--mute);font-size:14px}
+.cta{text-align:center;padding:56px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(34,211,238,.1),rgba(129,140,248,.12));border:1px solid var(--line)}
+footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>⚡ SwarajT2 Micro-APIs</b><a href="#cleanmd">CleanMD</a><a href="#mailguard">MailGuard</a><a href="#indiabiz">IndiaBiz</a><a href="#pricing">Pricing</a><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-" rel="noopener">Get API Key</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<div class="live"><span class="badge b-emerald">● 3 APIs LIVE on RapidAPI</span></div>
+<h1>Edge APIs for <span>LLM pipelines, signups &amp; Indian commerce</span></h1>
+<p>Clean Markdown from any URL, bulletproof email hygiene, and GSTIN / PAN / IFSC / UPI utilities. Cloudflare Workers fast, zero setup, free tier included.</p>
+<a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-" rel="noopener">Get Free API Key on RapidAPI</a>
+<a class="btn" href="https://github.com/swarajt2/micro-apis" rel="noopener">OpenAPI Specs &amp; n8n Templates</a>
+</div></header>
+
+<main class="wrap">
+
+<section id="cleanmd">
+<div class="apihead"><h2>CleanMD</h2><span class="badge b-cyan">LLM / RAG</span></div>
+<p class="sub">Website-to-LLM Markdown &amp; llms.txt Audit. Strips nav, ads and scripts; keeps headings, code blocks and tables; returns token estimates.</p>
+<div class="card"><table>
+<tr><th>Method</th><th>Endpoint</th><th>Parameters</th><th>Returns</th></tr>
+<tr><td class="m">GET</td><td><code>/v1/extract</code></td><td><code>url</code> (req), <code>includeLinks</code>, <code>maxChars</code></td><td><code>metadata</code>, <code>markdown</code>, <code>truncated</code>, <code>stats{char_count, word_count, estimated_tokens, reading_time_min}</code>, <code>links</code></td></tr>
+<tr><td class="m post">POST</td><td><code>/v1/extract</code></td><td>JSON: <code>url</code>, <code>includeLinks</code>, <code>maxChars</code></td><td>Same as GET</td></tr>
+<tr><td class="m">GET</td><td><code>/v1/ai-readiness</code></td><td><code>url</code> (req)</td><td><code>llms_txt</code>, <code>robots_txt.blocked_ai_bots</code>, <code>sitemap_xml</code></td></tr>
+</table></div>
+<div data-api="cleanmd"></div>
+<p><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/cleanmd-website-to-llm-markdown" rel="noopener">Get Free API Key on RapidAPI →</a></p>
+</section>
+
+<section id="mailguard">
+<div class="apihead"><h2>MailGuard</h2><span class="badge b-indigo">EMAIL HYGIENE</span></div>
+<p class="sub">Email &amp; Domain Hygiene: single verify, batch of 50, and live MX / SPF / DMARC audits over DNS-over-HTTPS.</p>
+<div class="card"><table>
+<tr><th>Method</th><th>Endpoint</th><th>Parameters</th><th>Returns</th></tr>
+<tr><td class="m">GET</td><td><code>/v1/verify</code></td><td><code>email</code> (req)</td><td><code>valid_syntax</code>, <code>did_you_mean</code>, <code>is_disposable</code>, <code>is_role_account</code>, <code>has_mx</code>, <code>mail_provider</code>, <code>spf_present</code>, <code>dmarc_policy</code>, <code>score</code>, <code>deliverable_likelihood</code>, <code>risk_flags</code></td></tr>
+<tr><td class="m post">POST</td><td><code>/v1/verify-batch</code></td><td>JSON: <code>emails[]</code> (max 50)</td><td>Array of verify results</td></tr>
+<tr><td class="m">GET</td><td><code>/v1/domain-health</code></td><td><code>domain</code> (req)</td><td><code>has_mx</code>, <code>mx_records</code>, <code>spf</code>, <code>dmarc</code>, <code>mail_provider</code>, <code>deliverability_score</code>, <code>issues</code></td></tr>
+</table></div>
+<div data-api="mailguard"></div>
+<p><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/mailguard-email-domain-hygiene" rel="noopener">Get Free API Key on RapidAPI →</a></p>
+</section>
+
+<section id="indiabiz">
+<div class="apihead"><h2>IndiaBiz</h2><span class="badge b-emerald">GST · PAN · IFSC · UPI</span></div>
+<p class="sub">GSTIN Mod-36 checksum, PAN decode, CGST/SGST/IGST split, live RBI IFSC lookup and NPCI-compliant UPI URIs.</p>
+<div class="card"><table>
+<tr><th>Method</th><th>Endpoint</th><th>Parameters</th><th>Returns</th></tr>
+<tr><td class="m">GET</td><td><code>/v1/gstin</code></td><td><code>gstin</code> (req)</td><td><code>valid</code>, <code>checksum_valid</code>, <code>state_name</code>, <code>pan</code>, <code>entity_type</code></td></tr>
+<tr><td class="m">GET</td><td><code>/v1/pan</code></td><td><code>pan</code> (req)</td><td><code>valid</code>, <code>entity_type</code></td></tr>
+<tr><td class="m">GET</td><td><code>/v1/ifsc</code></td><td><code>code</code> (req)</td><td><code>bank</code>, <code>branch</code>, <code>city</code>, <code>state</code>, <code>micr</code>, <code>neft</code>, <code>rtgs</code>, <code>imps</code></td></tr>
+<tr><td class="m">GET</td><td><code>/v1/gst-calc</code></td><td><code>amount</code>, <code>rate</code> (req); <code>from_state</code>, <code>to_state</code>, <code>inclusive</code></td><td><code>supply_type</code>, <code>cgst_amount</code>, <code>sgst_amount</code>, <code>igst_amount</code>, <code>total_tax</code></td></tr>
+<tr><td class="m">GET</td><td><code>/v1/upi-uri</code></td><td><code>pa</code>, <code>pn</code> (req); <code>am</code>, <code>tn</code></td><td><code>vpa</code>, <code>upi_uri</code></td></tr>
+<tr><td class="m">GET</td><td><code>/v1/states</code></td><td>none</td><td>GST state &amp; UT codes</td></tr>
+</table></div>
+<div data-api="indiabiz"></div>
+<p><a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-/api/indiabiz-gstin-pan-ifsc-upi-utility" rel="noopener">Get Free API Key on RapidAPI →</a></p>
+</section>
+
+<section id="pricing">
+<h2>Pricing</h2>
+<p class="sub">Same tiers on every API, billed through RapidAPI. Start free, upgrade when you ship.</p>
+<div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<div class="card price"><div class="tier">BASIC</div><div class="amt">Free</div><ul><li>100 requests / month (hard limit)</li><li>All endpoints</li></ul></div>
+<div class="card price pop"><div class="tier">PRO</div><div class="amt">$9.99<small>/mo</small></div><ul><li>10,000 requests / month</li><li>All endpoints</li></ul></div>
+<div class="card price"><div class="tier">ULTRA</div><div class="amt">$29.99<small>/mo</small></div><ul><li>100,000 requests / month</li><li>All endpoints</li></ul></div>
+<div class="card price"><div class="tier">MEGA</div><div class="amt">$79.99<small>/mo</small></div><ul><li>500,000 requests / month</li><li>All endpoints</li></ul></div>
+</div>
+</section>
+
+<section>
+<div class="cta">
+<h2>Ship with a free key in 60 seconds</h2>
+<p class="sub">Subscribe to BASIC on RapidAPI and paste a snippet above.</p>
+<a class="btn primary" href="https://rapidapi.com/Swaraj--Gx_iIxN-" rel="noopener">Get Free API Key on RapidAPI</a>
+<a class="btn" href="https://github.com/swarajt2/micro-apis" rel="noopener">GitHub: OpenAPI + n8n</a>
+<a class="btn" href="https://swarajt2.github.io/" rel="noopener">Studio Hub</a>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">© SwarajT2 Labs · <a href="https://swarajt2.github.io/">Studio Hub</a> · <a href="https://github.com/swarajt2/micro-apis">GitHub</a> · <a href="llms.txt">llms.txt</a></div></footer>
+
+<script>
+(function () {
+  var APIS = {
+    cleanmd: {
+      host: 'cleanmd-website-to-llm-markdown.p.rapidapi.com',
+      path: '/v1/extract', query: { url: 'https://example.com', maxChars: '20000' }
+    },
+    mailguard: {
+      host: 'mailguard-email-domain-hygiene.p.rapidapi.com',
+      path: '/v1/verify', query: { email: 'founder@stripe.com' }
+    },
+    indiabiz: {
+      host: 'indiabiz-gstin-pan-ifsc-upi-utility.p.rapidapi.com',
+      path: '/v1/gstin', query: { gstin: '27AAPFU0939F1ZV' }
+    }
+  };
+  var KEY = 'YOUR_RAPIDAPI_KEY';
+
+  function qs(q) {
+    return Object.keys(q).map(function (k) { return k + '=' + encodeURIComponent(q[k]); }).join('&');
+  }
+
+  function snippets(a) {
+    var url = 'https://' + a.host + a.path + '?' + qs(a.query);
+    var n8n = {
+      name: 'RapidAPI ' + a.path,
+      nodes: [{
+        parameters: {
+          method: 'GET',
+          url: 'https://' + a.host + a.path,
+          sendQuery: true,
+          queryParameters: { parameters: Object.keys(a.query).map(function (k) { return { name: k, value: a.query[k] }; }) },
+          sendHeaders: true,
+          headerParameters: { parameters: [
+            { name: 'X-RapidAPI-Key', value: KEY },
+            { name: 'X-RapidAPI-Host', value: a.host }
+          ] }
+        },
+        name: 'RapidAPI Request',
+        type: 'n8n-nodes-base.httpRequest',
+        typeVersion: 4.2,
+        position: [480, 300]
+      }],
+      connections: {}
+    };
+    var pyParams = '{' + Object.keys(a.query).map(function (k) { return '"' + k + '": "' + a.query[k] + '"'; }).join(', ') + '}';
+    return {
+      'cURL': 'curl -s "' + url + '" \\\n  -H "X-RapidAPI-Key: ' + KEY + '" \\\n  -H "X-RapidAPI-Host: ' + a.host + '"',
+      'Node.js': 'const res = await fetch(\n  "' + url + '",\n  { headers: {\n    "X-RapidAPI-Key": "' + KEY + '",\n    "X-RapidAPI-Host": "' + a.host + '"\n  } }\n);\nconsole.log(await res.json());',
+      'Python': 'import requests\n\nres = requests.get(\n    "https://' + a.host + a.path + '",\n    params=' + pyParams + ',\n    headers={\n        "X-RapidAPI-Key": "' + KEY + '",\n        "X-RapidAPI-Host": "' + a.host + '",\n    },\n    timeout=30,\n)\nprint(res.json())',
+      'n8n HTTP Request': JSON.stringify(n8n, null, 2)
+    };
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+
+  function copyText(text, btn) {
+    function done() {
+      btn.textContent = 'Copied!';
+      btn.classList.add('ok');
+      setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('ok'); }, 1500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Press Ctrl+C'; }
+      document.body.removeChild(ta);
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-api]'), function (box) {
+    var snips = snippets(APIS[box.getAttribute('data-api')]);
+    var names = Object.keys(snips);
+    var tabs = el('div', 'tabs');
+    var code = el('div', 'codebox');
+    var pre = el('pre');
+    var copy = el('button', 'copy', 'Copy');
+    copy.type = 'button';
+    code.appendChild(copy); code.appendChild(pre);
+    var current = names[0];
+    function show(name) {
+      current = name;
+      pre.textContent = snips[name];
+      Array.prototype.forEach.call(tabs.children, function (t) {
+        t.classList.toggle('active', t.textContent === name);
+      });
+    }
+    names.forEach(function (name) {
+      var t = el('button', 'tab', name);
+      t.type = 'button';
+      t.addEventListener('click', function () { show(name); });
+      tabs.appendChild(t);
+    });
+    copy.addEventListener('click', function () { copyText(snips[current], copy); });
+    box.appendChild(tabs); box.appendChild(code);
+    show(current);
+  });
+})();
+</script>
+</body>
+</html>
