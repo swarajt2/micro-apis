@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://swarajt2.github.io/micro-apis/sitemap.xml
